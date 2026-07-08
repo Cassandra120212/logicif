@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Garden | Juego de If</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Patrones Hermosos presenta</p>
+        <h1>🌸 Logic Garden</h1>
+      </div>
+
+      <div class="score-card">
+        <span>⭐</span>
+        <strong id="stars">0</strong>
+        <small>estrellas</small>
+      </div>
+    </section>
+
+    <section class="game-shell">
+      <aside class="map-card">
+        <h2>Mapa</h2>
+        <div id="levelMap" class="level-map"></div>
+
+        <button id="resetBtn" class="ghost-btn" type="button">Reiniciar</button>
+
+        <div class="mini-help">
+          <h3>Operadores</h3>
+          <p><b>&&</b> significa “y”.</p>
+          <p><b>!</b> significa “no”.</p>
+          <p class="muted">En este juego todavía no usamos <b>||</b>.</p>
+        </div>
+      </aside>
+
+      <section class="challenge-card">
+        <div class="challenge-head">
+          <div>
+            <p class="level-pill">Nivel <span id="levelNumber">1</span> de <span id="totalLevels">10</span></p>
+            <h2 id="title">Cargando...</h2>
+          </div>
+          <div id="sceneEmoji" class="scene-emoji">🚪</div>
+        </div>
+
+        <div class="scene" id="scene">
+          <div class="ground"></div>
+          <div class="character" id="character">🌷</div>
+          <div class="target" id="target">🚪</div>
+        </div>
+
+        <div class="rule-card">
+          <h3>Objetivo</h3>
+          <p id="description"></p>
+        </div>
+
+        <div class="variables-card">
+          <h3>Variables disponibles</h3>
+          <pre id="variables"></pre>
+        </div>
+
+        <div class="editor-card">
+          <p class="editor-label">Completa solo la condición:</p>
+
+          <div class="code-line">
+            <span class="code-keyword">if</span>
+            <span>(</span>
+            <input id="answer" type="text" spellcheck="false" autocomplete="off" placeholder="escribe aquí..." />
+            <span>) {</span>
+          </div>
+          <div class="code-line code-action">
+            <span>éxito ✨</span>
+          </div>
+          <div class="code-line">
+            <span>} else {</span>
+          </div>
+          <div class="code-line code-action">
+            <span>intenta otra vez 🌧️</span>
+          </div>
+          <div class="code-line">
+            <span>}</span>
+          </div>
+
+          <div class="chips" aria-label="Botones de ayuda">
+            <button type="button" data-chip="&&">&&</button>
+            <button type="button" data-chip="!">!</button>
+            <button type="button" data-chip=">">></button>
+            <button type="button" data-chip="<"><</button>
+            <button type="button" data-chip=">=">>=</button>
+            <button type="button" data-chip="<="><=</button>
+            <button type="button" data-chip="==">==</button>
+            <button type="button" data-chip="true">true</button>
+            <button type="button" data-chip="false">false</button>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback">Escribe una condición y presiona comprobar.</div>
+
+        <div class="actions">
+          <button id="hintBtn" class="secondary-btn" type="button">Pista</button>
+          <button id="checkBtn" class="primary-btn" type="button">Comprobar</button>
+          <button id="nextBtn" class="secondary-btn hidden" type="button">Siguiente nivel</button>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
